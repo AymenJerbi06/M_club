@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { usePosters } from "@/lib/posters";
 import Media from "./Media";
 import { Arrow } from "./Icon";
 
@@ -7,6 +8,7 @@ type Zone = { id: string; kg: string; name: string; text: string; wide?: string;
 /** The corners of the gym on a dumbbell rack: lift one and that corner opens. */
 export default function Rack({ t, prev, next, rtl }: { t: { title: string; sub: string; zones: Zone[] }; prev: string; next: string; rtl: boolean }) {
   const list = [...t.zones].sort((a, b) => Number(a.kg) - Number(b.kg)), [at, setAt] = useState(list.findIndex((z) => z.id === "free")), x0 = useRef(0), z = list[at], go = (d: number) => setAt((i) => (i + d + list.length) % list.length);
+  usePosters(t.zones);
   return (
     <div className="rk">
       <div className="head two" data-stage><h2 className="h2">{t.title}</h2><p className="lead">{t.sub}</p></div>

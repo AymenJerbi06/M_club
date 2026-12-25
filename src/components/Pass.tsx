@@ -4,6 +4,7 @@ import { contact } from "@/content/links";
 import { fill, wa } from "@/lib/href";
 import type { Lang } from "@/content/lang";
 import { useKept, useTyped } from "@/lib/kept";
+import { wide } from "@/lib/wide";
 import { burst } from "@/lib/motion";
 import Icon, { Arrow } from "./Icon";
 
@@ -29,7 +30,7 @@ export default function Pass({ lang, t, days, title = true }: { lang: Lang; t: P
         <div className="tk-main">
           <div className="tk-top"><img src="/shield.svg" alt="" width={46} height={46} /><span className="ltr">M CLUB<br />SFAX</span></div>
           <p className="tk-for">{t.ticket}</p>
-          <p className="tk-name" key={who ? "n" : "v"} style={{ ["--n" as string]: Math.max(4, (who || t.someone).length) }}>{who || t.someone}</p>
+          <p className="tk-name" key={who ? "n" : "v"} style={{ ["--n" as string]: Math.max(4, wide(who || t.someone)) }}>{who || t.someone}</p>
           <dl><div key={`w${what}`}><dd>{t.opts[what]}</dd></div><div key={`d${day}`}><dd>{day < 0 ? t.anyDay : days[day]}</dd></div></dl>
         </div>
         <div className="tk-stub"><i /><span>{t.tear}</span></div>

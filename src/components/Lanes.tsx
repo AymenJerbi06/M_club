@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Lang } from "@/content/lang";
 import { href } from "@/lib/href";
 import { clubNow, hour } from "@/lib/clock";
+import { usePosters } from "@/lib/posters";
 import type { BoardData } from "./Board";
 import Media from "./Media";
 import { Arrow } from "./Icon";
@@ -12,6 +13,7 @@ type Lane = { id: string; cls: string[]; name: string; text: string; film?: stri
 export default function Lanes({ lang, t, d, full }: { lang: Lang; t: { title: string; sub: string; when: string; women: string; list: Lane[] }; d: BoardData; full: string }) {
   const [at, setAt] = useState(0), [today, setToday] = useState(-1), l = t.list[at];
   useEffect(() => setToday(clubNow().day), []);
+  usePosters(t.list);
   const times = useMemo(() => d.days.map((_, i) => d.week.filter((w) => w[0] === i && l.cls.includes(w[4]))), [d, l]);
   return (
     <div className="ln-w">

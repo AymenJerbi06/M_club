@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { arCount, colon, type Lang } from "@/content/lang";
 import { fill, wa } from "@/lib/href";
 import { clubNow, hour } from "@/lib/clock";
+import { usePosters } from "@/lib/posters";
 import Board, { toSlots, type BoardData } from "./Board";
 import Media from "./Media";
 import Icon, { Arrow } from "./Icon";
@@ -17,6 +18,7 @@ const mins = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
 export default function Plan({ lang, d, board, parts, mood, t }: Props) {
   const [at, setAt] = useState(0), [only, setOnly] = useState<string[] | null>(null), [fam, setFam] = useState(false), [who, setWho] = useState<string[]>(["k", "w"]), [now, setNow] = useState<{ day: number; min: number } | null>(null);
   const slots = useMemo(() => toSlots(d), [d]), m = mood.list[at];
+  usePosters(mood.list);
   useEffect(() => { setNow(clubNow()); if (location.hash === "#famille") { setFam(true); document.getElementById("plan")?.scrollIntoView(); } }, []);
   const mine = slots.filter((s) => m.cls.includes(s.cls)), wait = (s: { day: number; a: number }) => { const n = now ?? { day: 0, min: 0 }; return ((s.day - n.day) * 1440 + s.a - n.min + 10080) % 10080; }, soon = now ? [...mine].sort((a, b) => wait(a) - wait(b))[0] : null;
 

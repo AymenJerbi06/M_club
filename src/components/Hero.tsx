@@ -1,10 +1,11 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Lang } from "@/content/lang";
 import { href } from "@/lib/href";
 import { burst } from "@/lib/motion";
+import { usePosters } from "@/lib/posters";
 import { bend, makePlate, type PlateGL } from "./plate-gl";
 import Icon, { Arrow } from "./Icon";
 
@@ -53,7 +54,8 @@ export default function Hero({ lang, title, about, sub, trial, offers, roll, pre
       if (tilt.current) tilt.current.style.transform = `rotateX(${((s.l[1] - 0.75) * 7).toFixed(2)}deg) rotateY(${((s.l[0] + 0.55) * 7).toFixed(2)}deg)`;
       if (s.redraw > 0) s.redraw--;
       const rest = !s.drag && Math.abs(s.v) < 0.0012 && Math.abs(s.c - s.to) < 0.0004;
-      if (rest && s.sel !== s.shown) { s.shown = s.sel; setFilms((f) => [f[f.length - 1], { k: f[f.length - 1].k + 1, i: s.sel }]); }
+      // the word is almost home: the film follows at once
+      if (!s.drag && s.sel !== s.shown && Math.abs(s.c - s.to) < 0.035 && Math.abs(s.v) < 1.2) { s.shown = s.sel; setFilms((f) => [f[f.length - 1], { k: f[f.length - 1].k + 1, i: s.sel }]); }
       if (rest && s.hot >= 1 && s.redraw <= 0 && Math.abs(s.l[0] - s.lt[0]) + Math.abs(s.l[1] - s.lt[1]) < 0.004) { s.raf = 0; return; }
       s.raf = requestAnimationFrame(tick);
     };
@@ -100,6 +102,8 @@ export default function Hero({ lang, title, about, sub, trial, offers, roll, pre
     if (used || !seen || still) return;
     const id = setInterval(() => { if (!document.hidden && !document.documentElement.classList.contains("opening")) step(1); }, TURN); return () => clearInterval(id);
   }, [used, seen, still, step]);
+
+  usePosters(useMemo(() => areas.map((a) => ({ film: `${a.id}-p`, wide: `${a.id}-l` })), [areas]));
 
   // hand on the plate: the letter under the finger stays under the finger
   const at = (e: { clientX: number; clientY: number }) => { const b = dial.current!.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 2 - 1, y = 1 - (e.clientY - b.top) / b.height * 2; return { th: Math.atan2(x, y), r: Math.hypot(x, y) }; };

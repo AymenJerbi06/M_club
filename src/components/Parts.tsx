@@ -1,3 +1,4 @@
+import { wide } from "@/lib/wide";
 import Link from "next/link";
 import { pick, type Lang } from "@/content/lang";
 import { areas, contact, ui } from "@/content/ui";
@@ -42,9 +43,6 @@ export function Faq({ lang, list }: { lang: Lang; list: { q: string; a: string }
     </div></section>
   );
 }
-
-/** How wide a word is in capitals, counted in ordinary letters: an M takes more room than an I. */
-const wide = (s: string) => [...s].reduce((n, c) => n + (/[mw]/i.test(c) ? 1.45 : /[il .'’]/i.test(c) ? 0.55 : 1), 0);
 
 /** The way out of a page is the way into the next area, seen through the middle of a plate. */
 export function Next({ lang, id }: { lang: Lang; id: string }) {

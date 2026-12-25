@@ -5,6 +5,7 @@ import { contact } from "@/content/links";
 import { fill, wa } from "@/lib/href";
 import { hour } from "@/lib/clock";
 import { burst } from "@/lib/motion";
+import { usePosters } from "@/lib/posters";
 import type { BoardData } from "./Board";
 import Film from "./Film";
 import Icon, { Arrow } from "./Icon";
@@ -23,6 +24,7 @@ const LINES: Record<string, string[]> = {
 export default function Court({ lang, t, d }: { lang: Lang; t: T; d: BoardData }) {
   const [at, setAt] = useState(0), s = t.list[at], box = useRef<HTMLDivElement>(null), ball = useRef<HTMLDivElement>(null), pos = useRef({ x: 50, y: 62 }), hasBall = s.id === "basket" || s.id === "volley";
   const slots = useMemo(() => d.week.filter((w) => s.cls.includes(w[4])).sort((a, b) => a[0] - b[0] || a[2].localeCompare(b[2])), [d, s]);
+  usePosters(t.list);
   const shoot = (x: number, y: number) => {
     const b = ball.current; if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return 0; const o = pos.current, w = box.current!.clientWidth, h = box.current!.clientHeight, dx = ((x - o.x) / 100) * w, dy = ((y - o.y) / 100) * h, far = Math.min(1, Math.hypot(dx, dy) / (w * 0.6)), up = -(0.28 + 0.4 * far) * h, T = 620 + 380 * far; pos.current = { x, y };
     const at = (q: number, lift: number) => `translate(${(o.x / 100) * w + dx * q}px, ${(o.y / 100) * h + dy * q}px) translateY(${lift}px)`, frames: Keyframe[] = [{ transform: `${at(0, 0)} scale(1)`, offset: 0 }, { transform: `${at(0, 7)} scale(1.2, .74)`, offset: 0.07 }]; // it squashes before it goes

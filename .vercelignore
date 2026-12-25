@@ -1,0 +1,9 @@
+# The club's full-length videos and first pictures stay in the repository, but the site no longer shows them:
+# leaving them out makes each deployment about 960 MB lighter. scripts/films.py cuts the short films from them.
+/public/optimized
+/public/images
+/public/mclub
+/public/Logo.jpg
+/scripts
+/tests
+/playwright.config.ts

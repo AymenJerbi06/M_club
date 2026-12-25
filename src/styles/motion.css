@@ -1,0 +1,52 @@
+/*
+ * How things move here, from the twelve principles of animation:
+ * press = squash, release = stretch (the spring); big moves lean back first; markers stretch as they glide;
+ * things land with weight; every scene waits for the visitor; one thing asks for attention at a time.
+ */
+
+/* squash under the finger, stretch on the way back */
+.btn:active, .lb-item:active, .rt-packs button:active, .ds-list button:active, .co-call a:active, .fam-who button:active, .bk:active { transform: scale(1.035, .88); transition-duration: .2s, .2s, .06s; }
+.pill:active, .langs a:active, .lb-terms button:active, .bd-parts button:active, .bd-also button:active, .lv-b:active b { transform: scale(1.07, .84); transition-duration: .06s; }
+.hc-b:active, .hc-go:active, .hd-ic:active, .st-card:active i, .sv-nav:active, .sheet-x:active, .bd-x:active { transform: scale(1.12, .8); transition-duration: .06s; }
+.langs a, .lb-terms button, .bd-parts button, .bd-also button, .sheet-x, .bd-x { transition: transform .5s var(--spring), color .2s; }
+.bar a:active { transform: scale(1.06, .84); } .tile:active, .bw:active { transform: scale(1.02, .94); } .hd-menu { transition: transform .5s var(--spring); } .hd-menu:active { transform: scale(1.1, .82); }
+.kw-a:active i { transform: scale(1.12, .8); transition-duration: .06s; } .brand:active .disc { transform: scale(1.1, .84); transition-duration: .06s; }
+
+/* the arrow leans back before it goes */
+@media (hover: hover) {
+  .btn:hover .arr, .hc:hover .hc-go .arr, .nx-a a:hover .arr, .menu-side > ul a:hover .arr { animation: go .55s both; } [dir=rtl] .btn:hover .arr, [dir=rtl] .hc:hover .hc-go .arr, [dir=rtl] .nx-a a:hover .arr, [dir=rtl] .menu-side > ul a:hover .arr { animation-name: go-r; }
+  .st-card { transition: transform .5s var(--ease); transform-origin: 50% 100%; } .st-card:hover { transform: rotate(-1.3deg) translateY(-8px); } .lane:hover b { transform: translateX(6px); } [dir=rtl] .lane:hover b { transform: translateX(-6px); }
+}
+@keyframes go { 0% { transform: none; animation-timing-function: ease-out; } 28% { transform: translateX(-6px) scaleX(.8); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } 62% { transform: translateX(11px) scaleX(1.16); } 100% { transform: translateX(6px); } }
+@keyframes go-r { 0% { transform: scaleX(-1); animation-timing-function: ease-out; } 28% { transform: translateX(6px) scaleX(-.8); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } 62% { transform: translateX(-11px) scaleX(-1.16); } 100% { transform: translateX(-6px) scaleX(-1); } }
+
+/* flights, flecks, dust */
+.fly { position: fixed; z-index: 90; left: 0; top: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fbfbf8 0 16%, #15130f 17% 27%, var(--c) 28% 66%, #15130f 67% 76%, var(--c) 77%); box-shadow: 0 6px 12px rgba(0, 0, 0, .35); will-change: transform; }
+.flecks { position: fixed; z-index: 95; left: 0; top: 0; width: 0; height: 0; pointer-events: none; } .flecks i { position: absolute; border-radius: 30% 60% 40% 55%; }
+.bb-side::after { content: ""; position: absolute; top: 50%; width: 120px; height: 90px; margin-top: -45px; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(251, 251, 248, .75), rgba(251, 251, 248, 0)); } .bb-side.r::after { left: calc(var(--m) * var(--step) - 50px); } .bb-side.l::after { right: calc(var(--m) * var(--step) - 50px); } .rig.dust .bb-side::after { animation: dust .7s ease-out; } @keyframes dust { 0% { opacity: .85; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.7) translateY(-14px); } }
+
+/* staging: when one class is open, the others step back */
+.picking .bk:not(.on) { opacity: .42; } .bd .bk { transition: transform .45s var(--spring), opacity .25s, background .2s, box-shadow .2s; }
+
+/* a tap on a link is answered at once, then two tapes sweep over the new page */
+.going body::after { content: ""; position: fixed; z-index: 150; inset: 0 0 auto; height: 7px; background: repeating-linear-gradient(-55deg, var(--yel) 0 16px, #15130f 16px 32px); transform-origin: 0 50%; animation: going 6s cubic-bezier(.08, .7, .1, 1) .06s both; } [dir=rtl].going body::after { transform-origin: 100% 50%; } @keyframes going { from { transform: scaleX(.04); } to { transform: scaleX(.94); } }
+.sweep { position: fixed; z-index: 110; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; } .sweep.run { visibility: visible; } .sweep i { position: absolute; left: -30%; width: 160%; height: 24vh; top: 38%; background: var(--yel); transform: translateX(-86%) rotate(-9deg); } .sweep i:last-child { background: var(--paper); height: 7vh; top: 66%; } .sweep.run i { animation: sweep .56s cubic-bezier(.36, .1, .4, 1) both; } .sweep.run i:last-child { animation-delay: .06s; } @keyframes sweep { from { transform: translateX(-86%) rotate(-9deg); } to { transform: translateX(86%) rotate(-9deg); } }
+
+/* entrances: each scene plays when it is reached */
+@keyframes land { 0% { transform: translateY(-46px) scale(.97, 1.14); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 42% { transform: translateY(0) scale(1.025, .86); opacity: 1; animation-timing-function: ease-out; } 68% { transform: translateY(-3px) scale(.995, 1.035); } 100% { transform: none; } }
+@keyframes pop-in { 0% { transform: scale(.3); opacity: 0; } 55% { transform: scale(1.1, 1.13); opacity: 1; } 78% { transform: scale(.97); } 100% { transform: none; } }
+@keyframes hang-in { 0% { transform: rotate(-26deg) translateY(-10px); opacity: 0; } 30% { opacity: 1; } 45% { transform: rotate(13deg); } 68% { transform: rotate(-6deg); } 86% { transform: rotate(2.4deg); } 100% { transform: none; } }
+@keyframes roll-in { 0% { transform: translateX(70vw) rotate(260deg); } 72% { transform: translateX(-14px) rotate(-10deg); } 100% { transform: none; } }
+@keyframes roll-in-r { 0% { transform: translateX(-70vw) rotate(-260deg); } 72% { transform: translateX(14px) rotate(10deg); } 100% { transform: none; } }
+@keyframes lane-in { 0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } } @keyframes lane-in-r { 0% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes light { 0%, 30% { opacity: .92; } 36% { opacity: .12; } 44% { opacity: .74; } 56%, 100% { opacity: 0; } } /* a shade over the glass: a filter on a film is too heavy for phones */
+.bw::before { content: ""; position: absolute; z-index: 2; inset: 0; background: #14120e; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .head .h2 { animation: land .62s both; transform-origin: 50% 100%; } .js .head .lead { animation: hc-up .6s .16s both var(--ease); }
+  .js .rk-rack .hex { animation: land .6s calc(.05s + var(--i) * 75ms) backwards; transform-origin: 50% 100%; } .js .ln-pool .lane { animation: lane-in .7s calc(var(--i) * 80ms) both var(--inout); } [dir=rtl].js .ln-pool .lane { animation-name: lane-in-r; }
+  .js .wl-grid button { animation: hang-in 1.1s calc(var(--i) * 45ms) backwards; } .js .kw-a > i { animation: pop-in .6s calc(var(--i) * 50ms) backwards; } .js .st li { animation: hang-in 1s calc(var(--i) * 80ms) both; transform-origin: 50% -30px; }
+  .js .ds-plate { animation: roll-in 1.1s both cubic-bezier(.2, .8, .3, 1); } [dir=rtl].js .ds-plate { animation-name: roll-in-r; } .js .bw::before { animation: light 1s calc(.15s + var(--i) * 260ms) both; } .js .ticket { animation: ticket-in .9s both var(--ease); } @keyframes ticket-in { from { transform: translateY(60px) rotate(16deg); opacity: 0; } }
+  .js .lv-kid { animation: dive .8s .1s backwards; } @keyframes dive { 0% { opacity: 0; translate: 0 -120px; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 45% { opacity: 1; translate: 0 26px; animation-timing-function: ease-out; } 72% { translate: 0 -9px; } 100% { translate: 0 0; } }
+  .js [data-stage]:not([data-in]) :is(.h2, .lead, .hex, .lane, .kw-a > i, .bk, .lv-kid, .ds-plate, li, button), .js .ticket[data-stage]:not([data-in]), .js [data-stage]:not([data-in]) .bw::before { animation-play-state: paused !important; }
+  .js .rig[data-stage]:not([data-in]) .r .bb-plate { transform: translateX(calc(8 * var(--step) + 90px)); opacity: 0; } .js .rig[data-stage]:not([data-in]) .l .bb-plate { transform: translateX(calc(-8 * var(--step) - 90px)); opacity: 0; }
+}

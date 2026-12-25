@@ -22,3 +22,4 @@ next-env.d.ts
 /mclub-*.png
 /public/**/*.mp4
 !/public/optimized/*.mp4
+!/public/film/*.mp4

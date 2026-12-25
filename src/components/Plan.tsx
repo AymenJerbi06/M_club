@@ -6,6 +6,7 @@ import { clubNow, hour } from "@/lib/clock";
 import { usePosters } from "@/lib/posters";
 import Board, { toSlots, type BoardData } from "./Board";
 import Media from "./Media";
+import Swap from "./Swap";
 import Icon, { Arrow } from "./Icon";
 
 type Mood = { title: string; list: { id: string; name: string; cls: string[]; text: string; wide?: string; film?: string; photo?: string }[]; count: string; next: string; see: string };
@@ -42,7 +43,7 @@ export default function Plan({ lang, d, board, parts, mood, t }: Props) {
 
   return (
     <>
-      <section className="mood dark"><div className="mood-pic" key={m.id} aria-hidden="true"><Media wide={m.wide} film={m.film} photo={m.photo} /></div>
+      <section className="mood dark"><Swap className="mood-pic" id={m.id}><Media wide={m.wide} film={m.film} photo={m.photo} /></Swap>
         <div className="wrap mood-in">
           <h2>{mood.title}</h2>
           <div className="mood-list" role="radiogroup" aria-label={mood.title}>{mood.list.map((x, i) => <button key={x.id} role="radio" aria-checked={i === at} onClick={() => setAt(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setAt(i); }}>{x.name}</button>)}</div>
